@@ -1,0 +1,215 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  
+  body {
+    @apply bg-racing-black text-racing-white font-body antialiased;
+    overscroll-behavior: none;
+    touch-action: pan-x pan-y;
+  }
+  
+  html, body, #root {
+    @apply h-full w-full overflow-hidden;
+  }
+}
+
+@layer utilities {
+  /* Racing Grid Pattern */
+  .racing-grid {
+    background-image: 
+      linear-gradient(rgba(255, 255, 255, 0.02) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255, 255, 255, 0.02) 1px, transparent 1px);
+    background-size: 20px 20px;
+  }
+  
+  /* Speed Lines Effect */
+  .speed-lines {
+    position: relative;
+    overflow: hidden;
+  }
+  
+  .speed-lines::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 100%;
+    width: 200%;
+    height: 100%;
+    background: linear-gradient(
+      90deg,
+      transparent 0%,
+      rgba(0, 217, 255, 0.3) 50%,
+      transparent 100%
+    );
+    animation: speedLines 0.8s ease-in-out infinite;
+  }
+  
+  /* Glow Text */
+  .text-glow-red {
+    text-shadow: 0 0 20px rgba(230, 57, 70, 0.8),
+                 0 0 40px rgba(230, 57, 70, 0.4);
+  }
+  
+  .text-glow-blue {
+    text-shadow: 0 0 20px rgba(0, 217, 255, 0.8),
+                 0 0 40px rgba(0, 217, 255, 0.4);
+  }
+  
+  .text-glow-green {
+    text-shadow: 0 0 20px rgba(6, 255, 165, 0.8),
+                 0 0 40px rgba(6, 255, 165, 0.4);
+  }
+  
+  /* Checkered Pattern */
+  .checkered {
+    background-image: 
+      linear-gradient(45deg, #2A2A2A 25%, transparent 25%),
+      linear-gradient(-45deg, #2A2A2A 25%, transparent 25%),
+      linear-gradient(45deg, transparent 75%, #2A2A2A 75%),
+      linear-gradient(-45deg, transparent 75%, #2A2A2A 75%);
+    background-size: 20px 20px;
+    background-position: 0 0, 0 10px, 10px -10px, -10px 0px;
+  }
+  
+  /* Carbon Fiber Texture */
+  .carbon-fiber {
+    background-color: #1A1A1A;
+    background-image: 
+      repeating-linear-gradient(
+        0deg,
+        transparent,
+        transparent 2px,
+        rgba(255, 255, 255, 0.03) 2px,
+        rgba(255, 255, 255, 0.03) 4px
+      ),
+      repeating-linear-gradient(
+        90deg,
+        transparent,
+        transparent 2px,
+        rgba(255, 255, 255, 0.03) 2px,
+        rgba(255, 255, 255, 0.03) 4px
+      );
+  }
+  
+  /* Racing Button */
+  .btn-racing {
+    @apply px-6 py-3 font-racing font-bold text-sm tracking-wider uppercase;
+    @apply bg-gradient-to-r from-racing-red to-racing-red-dark;
+    @apply text-white rounded-none border-2 border-racing-red;
+    @apply shadow-glow-red transition-all duration-200;
+    @apply active:scale-95 active:shadow-none;
+    position: relative;
+    overflow: hidden;
+  }
+  
+  .btn-racing::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+    transition: left 0.5s;
+  }
+  
+  .btn-racing:hover::before {
+    left: 100%;
+  }
+  
+  /* Racing Card */
+  .racing-card {
+    @apply carbon-fiber rounded-lg border-2 border-racing-grey p-6;
+    @apply shadow-racing transition-all duration-200;
+  }
+  
+  .racing-card:hover {
+    @apply border-racing-blue shadow-glow-blue;
+    transform: translateY(-4px);
+  }
+  
+  /* Metric Display */
+  .metric-display {
+    @apply bg-racing-darkgrey border-2 border-racing-grey rounded px-4 py-2;
+    @apply font-racing text-2xl font-bold text-racing-blue;
+    font-variant-numeric: tabular-nums;
+  }
+  
+  /* Position Badge */
+  .position-badge {
+    @apply w-12 h-12 rounded-full flex items-center justify-center;
+    @apply font-racing text-xl font-black border-4;
+  }
+  
+  .position-1 {
+    @apply bg-gradient-to-br from-yellow-400 to-yellow-600 border-yellow-300 text-racing-black;
+    box-shadow: 0 0 30px rgba(255, 214, 10, 0.6);
+  }
+  
+  .position-2 {
+    @apply bg-gradient-to-br from-gray-300 to-gray-500 border-gray-200 text-racing-black;
+    box-shadow: 0 0 20px rgba(192, 192, 192, 0.5);
+  }
+  
+  .position-3 {
+    @apply bg-gradient-to-br from-orange-600 to-orange-800 border-orange-400 text-white;
+    box-shadow: 0 0 20px rgba(255, 107, 53, 0.5);
+  }
+  
+  /* Hide scrollbar but keep functionality */
+  .scrollbar-hide {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+  
+  .scrollbar-hide::-webkit-scrollbar {
+    display: none;
+  }
+  
+  /* Touch-friendly tap zones */
+  .touch-target {
+    @apply min-h-[44px] min-w-[44px];
+  }
+}
+
+/* Canvas fullscreen styles */
+canvas {
+  display: block;
+  touch-action: none;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+/* Prevent iOS bounce */
+body {
+  position: fixed;
+  width: 100%;
+  height: 100%;
+}
+
+/* Custom scrollbar for desktop */
+@media (min-width: 768px) {
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+  
+  ::-webkit-scrollbar-track {
+    @apply bg-racing-darkgrey;
+  }
+  
+  ::-webkit-scrollbar-thumb {
+    @apply bg-racing-grey rounded-full;
+    border: 2px solid transparent;
+    background-clip: padding-box;
+  }
+  
+  ::-webkit-scrollbar-thumb:hover {
+    @apply bg-racing-blue;
+  }
+}
