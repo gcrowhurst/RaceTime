@@ -2,7 +2,7 @@ import { type ClassValue, clsx } from 'clsx';
 
 // Tailwind class merger
 export function cn(...inputs: ClassValue[]) {
-  return clsx(inputs);
+  return clsx(...inputs);
 }
 
 // Time formatting
